@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>BlueprintMaker</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Toolbar -->
+    <header id="toolbar">
+      <div class="toolbar-left">
+        <h1 class="app-title">BlueprintMaker</h1>
+        <div class="toolbar-separator"></div>
+        <button class="tool-btn" id="btn-undo" title="Undo (Ctrl+Z)">
+          <svg viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05 1-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg>
+        </button>
+        <button class="tool-btn" id="btn-redo" title="Redo (Ctrl+Y)">
+          <svg viewBox="0 0 24 24"><path d="M18.4 10.6C16.55 9 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.05-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z"/></svg>
+        </button>
+      </div>
+      <div class="toolbar-center">
+        <div class="tool-group">
+          <button class="tool-btn active" id="btn-select" title="Select (V)">
+            <svg viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+          </button>
+          <button class="tool-btn" id="btn-wall" title="Draw Wall (W)">
+            <svg viewBox="0 0 24 24"><path d="M3 3h18v2H3V3zm0 16h18v2H3v-2zm0-4h18v2H3v-2zm0-4h18v2H3V11zm0-4h18v2H3V7z"/></svg>
+          </button>
+          <button class="tool-btn" id="btn-room" title="Draw Room (R)">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <button class="tool-btn" id="btn-door" title="Place Door (D)">
+            <svg viewBox="0 0 24 24"><path d="M19 19V5c0-1.1-.9-2-2-2H7c-1.1 0-2 .9-2 2v14H3v2h18v-2h-2zm-2 0H7V5h10v14z"/></svg>
+          </button>
+          <button class="tool-btn" id="btn-window" title="Place Window (N)">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4V4zm2 2v5h5V6H6zm7 0v5h5V6h-5zm-7 7v5h5v-5H6zm7 0v5h5v-5h-5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <button class="tool-btn" id="btn-dimension" title="Add Dimension (M)">
+            <svg viewBox="0 0 24 24"><path d="M2 12h4m12 0h4M6 8v8M18 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <button class="tool-btn" id="btn-text" title="Add Text (T)">
+            <svg viewBox="0 0 24 24"><path d="M5 4v3h5.5v12h3V7H19V4H5z"/></svg>
+          </button>
+          <button class="tool-btn" id="btn-fixture" title="Add Fixture (F)">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <button class="tool-btn" id="btn-grid-toggle" title="Toggle Grid">
+          <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 20H4v-4h4v4zm0-6H4v-4h4v4zm0-6H4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z"/></svg>
+          </button>
+        <button class="tool-btn" id="btn-snap-toggle" title="Toggle Snap to Grid">
+          <svg viewBox="0 0 24 24"><path d="M20 19V3H4v16H2v2h20v-2h-2zM6 5h12v12H6V5z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="11" r="2" fill="currentColor"/></svg>
+        </button>
+        <div class="toolbar-separator"></div>
+        <button class="tool-btn" id="btn-generate" title="Generate Blueprint">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+        </button>
+        <button class="tool-btn" id="btn-export" title="Export (Ctrl+E)">
+          <svg viewBox="0 0 24 24"><path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2v9.67z"/></svg>
+        </button>
+        <button class="tool-btn" id="btn-save" title="Save Project (Ctrl+S)">
+          <svg viewBox="0 0 24 24"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+        </button>
+        <button class="tool-btn" id="btn-load" title="Load Project (Ctrl+O)">
+          <svg viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div id="main-content">
+      <!-- Left Panel - Properties -->
+      <aside id="properties-panel" class="panel">
+        <div class="panel-header">
+          <h3>Properties</h3>
+          <button class="panel-close" id="btn-close-properties">&times;</button>
+        </div>
+        <div class="panel-body" id="properties-body">
+          <p class="hint-text">Select an element to edit its properties</p>
+        </div>
+      </aside>
+
+      <!-- Canvas Container -->
+      <div id="canvas-container">
+        <canvas id="drawing-canvas"></canvas>
+        <canvas id="overlay-canvas"></canvas>
+        <!-- Zoom controls -->
+        <div id="zoom-controls">
+          <button class="zoom-btn" id="btn-zoom-in" title="Zoom In">+</button>
+          <span id="zoom-level">100%</span>
+          <button class="zoom-btn" id="btn-zoom-out" title="Zoom Out">&minus;</button>
+          <button class="zoom-btn" id="btn-zoom-fit" title="Fit to Screen">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 5v4h2V5h4V3H5c-1.1 0-2 .9-2 2zm2 10H3v4c0 1.1.9 2 2 2h4v-2H5v-4zm14 4h-4v2h4c1.1 0 2-.9 2-2v-4h-2v4zm0-16h-4v2h4v4h2V5c0-1.1-.9-2-2-2z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <!-- Scale indicator -->
+        <div id="scale-indicator">
+          <span id="scale-text">Scale: 1px = 1cm</span>
+          <span id="cursor-pos">0, 0</span>
+        </div>
+      </div>
+
+      <!-- Right Panel - Fixtures Library -->
+      <aside id="fixtures-panel" class="panel">
+        <div class="panel-header">
+          <h3>Symbols</h3>
+          <button class="panel-close" id="btn-close-fixtures">&times;</button>
+        </div>
+        <div class="panel-body">
+          <div class="fixture-category">
+            <h4>Kitchen</h4>
+            <div class="fixture-grid">
+              <div class="fixture-item" data-fixture="sink" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Sink</span>
+              </div>
+              <div class="fixture-item" data-fixture="stove" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Stove</span>
+              </div>
+              <div class="fixture-item" data-fixture="fridge" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Fridge</span>
+              </div>
+              <div class="fixture-item" data-fixture="counter" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Counter</span>
+              </div>
+            </div>
+          </div>
+          <div class="fixture-category">
+            <h4>Bathroom</h4>
+            <div class="fixture-grid">
+              <div class="fixture-item" data-fixture="toilet" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Toilet</span>
+              </div>
+              <div class="fixture-item" data-fixture="bathtub" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Bathtub</span>
+              </div>
+              <div class="fixture-item" data-fixture="shower" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Shower</span>
+              </div>
+              <div class="fixture-item" data-fixture="basin" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Basin</span>
+              </div>
+            </div>
+          </div>
+          <div class="fixture-category">
+            <h4>Furniture</h4>
+            <div class="fixture-grid">
+              <div class="fixture-item" data-fixture="bed-single" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Single Bed</span>
+              </div>
+              <div class="fixture-item" data-fixture="bed-double" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Double Bed</span>
+              </div>
+              <div class="fixture-item" data-fixture="table" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Table</span>
+              </div>
+              <div class="fixture-item" data-fixture="sofa" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Sofa</span>
+              </div>
+            </div>
+          </div>
+          <div class="fixture-category">
+            <h4>Electrical</h4>
+            <div class="fixture-grid">
+              <div class="fixture-item" data-fixture="outlet" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Outlet</span>
+              </div>
+              <div class="fixture-item" data-fixture="switch" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Switch</span>
+              </div>
+              <div class="fixture-item" data-fixture="light" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Light</span>
+              </div>
+              <div class="fixture-item" data-fixture="ceiling-fan" draggable="true">
+                <canvas class="fixture-preview" width="48" height="48"></canvas>
+                <span>Ceiling Fan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Mobile Bottom Toolbar -->
+    <nav id="mobile-toolbar">
+      <button class="mobile-tool active" data-tool="select">
+        <svg viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+        <span>Select</span>
+      </button>
+      <button class="mobile-tool" data-tool="wall">
+        <svg viewBox="0 0 24 24"><path d="M3 3h18v2H3V3zm0 16h18v2H3v-2zm0-4h18v2H3v-2zm0-4h18v2H3V11zm0-4h18v2H3V7z"/></svg>
+        <span>Wall</span>
+      </button>
+      <button class="mobile-tool" data-tool="room">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Room</span>
+      </button>
+      <button class="mobile-tool" data-tool="door">
+        <svg viewBox="0 0 24 24"><path d="M19 19V5c0-1.1-.9-2-2-2H7c-1.1 0-2 .9-2 2v14H3v2h18v-2h-2zm-2 0H7V5h10v14z"/></svg>
+        <span>Door</span>
+      </button>
+      <button class="mobile-tool" data-tool="more">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        <span>More</span>
+      </button>
+    </nav>
+
+    <!-- More tools dropdown for mobile -->
+    <div id="mobile-more-menu" class="hidden">
+      <button class="mobile-more-item" data-tool="window">Window</button>
+      <button class="mobile-more-item" data-tool="dimension">Dimension</button>
+      <button class="mobile-more-item" data-tool="text">Text</button>
+      <button class="mobile-more-item" data-tool="fixture">Fixture</button>
+      <button class="mobile-more-item" data-tool="generate">Generate Blueprint</button>
+      <button class="mobile-more-item" data-tool="export">Export</button>
+      <button class="mobile-more-item" data-tool="save">Save</button>
+      <button class="mobile-more-item" data-tool="load">Load</button>
+    </div>
+
+    <!-- Dimension Input Modal -->
+    <div id="dimension-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Set Dimension</h3>
+        <div class="modal-form">
+          <label>Length:
+            <div class="input-group">
+              <input type="number" id="dim-length" step="0.1" min="0">
+              <select id="dim-unit">
+                <option value="cm">cm</option>
+                <option value="m">m</option>
+                <option value="ft" selected>ft</option>
+                <option value="in">in</option>
+              </select>
+            </div>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="dim-cancel">Cancel</button>
+          <button class="btn btn-primary" id="dim-apply">Apply</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text Input Modal -->
+    <div id="text-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Add Label</h3>
+        <div class="modal-form">
+          <label>Text:
+            <input type="text" id="text-input" placeholder="Room name or label...">
+          </label>
+          <label>Font Size:
+            <input type="number" id="text-size" value="14" min="8" max="72">
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="text-cancel">Cancel</button>
+          <button class="btn btn-primary" id="text-apply">Apply</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Export Blueprint</h3>
+        <div class="modal-form">
+          <label>Format:
+            <select id="export-format">
+              <option value="png">PNG Image</option>
+              <option value="svg">SVG Vector</option>
+              <option value="pdf">PDF Document</option>
+            </select>
+          </label>
+          <label>Paper Size:
+            <select id="export-paper">
+              <option value="a4">A4 (210 x 297mm)</option>
+              <option value="a3">A3 (297 x 420mm)</option>
+              <option value="letter">Letter (8.5 x 11in)</option>
+              <option value="tabloid">Tabloid (11 x 17in)</option>
+            </select>
+          </label>
+          <label>
+            <input type="checkbox" id="export-blueprint-style" checked>
+            Blueprint style (blue/white)
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="export-cancel">Cancel</button>
+          <button class="btn btn-primary" id="export-apply">Export</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="file-load-input" accept=".blueprint" style="display:none">
+
+  <script src="js/utils.js"></script>
+  <script src="js/symbols.js"></script>
+  <script src="js/elements.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/canvas-renderer.js"></script>
+  <script src="js/blueprint-generator.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
